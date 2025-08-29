@@ -1,0 +1,215 @@
+-- brainrot script by 🤖kragzz_yt🤖
+
+-- Settings  
+local settings = {  
+    autoSteal = true,  
+    teleportToBase = true,  
+    antiHit = true,  
+    baseEsp = true,  
+    mostValuableBrainRotEsp = true,  
+    playerNameEsp = true,  
+    hitboxEsp = true,  
+    speedMax = 200,  
+    maxRebirths = 3,  
+    key = "kragzz_ytvip"  
+}
+
+-- Variables  
+local players = {}  
+local brainrots = {}  
+local base = nil  
+local tab = {}
+
+-- Functions  
+local function onTouched(part)  
+    if part.Name == "Brainrot" then  
+        local brainrot = part.Parent  
+        if brainrots[brainrot.Name] then  
+            return  
+        end  
+        brainrots[brainrot.Name] = true  
+        local brainrotValue = brainrot:FindFirstChild("Value")  
+        if brainrotValue then  
+            local currentValue = brainrotValue.Value  
+            if currentValue > 0 then  
+                if settings.mostValuableBrainRotEsp then  
+                    local esp = Instance.new("BillboardGui")  
+                    esp.Parent = brainrot  
+                    esp.Name = "BrainrotEsp"  
+                    esp.Adornee = part  
+                    esp.AlwaysOnTop = true  
+                    esp.StudsOffset = Vector3.new(0, 2, 0)  
+                    esp.MaxDistance = 50  
+                    local textLabel = Instance.new("TextLabel")  
+                    textLabel.Parent = esp  
+                    textLabel.BackgroundTransparency = 1  
+                    textLabel.Text = tostring(currentValue)  
+                    textLabel.TextColor3 = Color3.new(1, 1, 1)  
+                    textLabel.Font = Enum.Font.Code  
+                    textLabel.Size = UDim2.new(0, 50, 0, 20)  
+                end  
+                if settings.playerNameEsp then  
+                    local esp = Instance.new("BillboardGui")  
+                    esp.Parent = brainrot  
+                    esp.Name = "PlayerNameEsp"  
+                    esp.Adornee = part  
+                    esp.AlwaysOnTop = true  
+                    esp.StudsOffset = Vector3.new(0, 2, 0)  
+                    esp.MaxDistance = 50  
+                    local textLabel = Instance.new("TextLabel")  
+                    textLabel.Parent = esp  
+                    textLabel.BackgroundTransparency = 1  
+                    textLabel.Text = tostring(brainrot.Parent.Name)  
+                    textLabel.TextColor3 = Color3.new(1, 1, 1)  
+                    textLabel.Font = Enum.Font.Code  
+                    textLabel.Size = UDim2.new(0, 50, 0, 20)  
+                end  
+                if settings.hitboxEsp then  
+                    local esp = Instance.new("BillboardGui")  
+                    esp.Parent = brainrot  
+                    esp.Name = "HitboxEsp"  
+                    esp.Adornee = part  
+                    esp.AlwaysOnTop = true  
+                    esp.StudsOffset = Vector3.new(0, 2, 0)  
+                    esp.MaxDistance = 50  
+                    local textLabel = Instance.new("TextLabel")  
+                    textLabel.Parent = esp  
+                    textLabel.BackgroundTransparency = 1  
+                    textLabel.Text = "Hitbox"  
+                    textLabel.TextColor3 = Color3.new(1, 1, 1)  
+                    textLabel.Font = Enum.Font.Code  
+                    textLabel.Size = UDim2.new(0, 50, 0, 20)  
+                end  
+            end  
+        end  
+    end  
+end
+
+local function onPlayerAdded(player)  
+    if settings.autoSteal then  
+        local playerGui = player.PlayerGui  
+        if playerGui:FindFirstChild("Tabs") then  
+            local tabs = playerGui.Tabs  
+            local tab = tabs:FindFirstChild("Brainrot")  
+            if tab then  
+                tab.Button.MouseButton1Click:Connect(function()  
+                    local brainrot = player.Character:FindFirstChild("Brainrot")  
+                    if brainrot then  
+                        local brainrotValue = brainrot:FindFirstChild("Value")  
+                        if brainrotValue then  
+                            local currentValue = brainrotValue.Value  
+                            if currentValue > 0 then  
+                                if settings.mostValuableBrainRotEsp then  
+                                    local esp = Instance.new("BillboardGui")  
+                                    esp.Parent = brainrot  
+                                    esp.Name = "BrainrotEsp"  
+                                    esp.Adornee = brainrot  
+                                    esp.AlwaysOnTop = true  
+                                    esp.StudsOffset = Vector3.new(0, 2, 0)  
+                                    esp.MaxDistance = 50  
+                                    local textLabel = Instance.new("TextLabel")  
+                                    textLabel.Parent = esp  
+                                    textLabel.BackgroundTransparency = 1  
+                                    textLabel.Text = tostring(currentValue)  
+                                    textLabel.TextColor3 = Color3.new(1, 1, 1)  
+                                    textLabel.Font = Enum.Font.Code  
+                                    textLabel.Size = UDim2.new(0, 50, 0, 20)  
+                                end  
+                                if settings.playerNameEsp then  
+                                    local esp = Instance.new("BillboardGui")  
+                                    esp.Parent = brainrot  
+                                    esp.Name = "PlayerNameEsp"  
+                                    esp.Adornee = brainrot  
+                                    esp.AlwaysOnTop = true  
+                                    esp.StudsOffset = Vector3.new(0, 2, 0)  
+                                    esp.MaxDistance = 50  
+                                    local textLabel = Instance.new("TextLabel")  
+                                    textLabel.Parent = esp  
+                                    textLabel.BackgroundTransparency = 1  
+                                    textLabel.Text = tostring(player.Name)  
+                                    textLabel.TextColor3 = Color3.new(1, 1, 1)  
+                                    textLabel.Font = Enum.Font.Code  
+                                    textLabel.Size = UDim2.new(0, 50, 0, 20)  
+                                end  
+                                if settings.hitboxEsp then  
+                                    local esp = Instance.new("BillboardGui")  
+                                    esp.Parent = brainrot  
+                                    esp.Name = "HitboxEsp"  
+                                    esp.Adornee = brainrot  
+                                    esp.AlwaysOnTop = true  
+                                    esp.StudsOffset = Vector3.new(0, 2, 0)  
+                                    esp.MaxDistance = 50  
+                                    local textLabel = Instance.new("TextLabel")  
+                                    textLabel.Parent = esp  
+                                    textLabel.BackgroundTransparency = 1  
+                                    textLabel.Text = "Hitbox"  
+                                    textLabel.TextColor3 = Color3.new(1, 1, 1)  
+                                    textLabel.Font = Enum.Font.Code  
+                                    textLabel.Size = UDim2.new(0, 50, 0, 20)  
+                                end  
+                            end  
+                        end  
+                    end  
+                end  
+            end  
+        end  
+    end  
+end
+
+local function onTeleport()  
+    if settings.teleportToBase then  
+        local player = game.Players.LocalPlayer  
+        if player.Character then  
+            local character = player.Character  
+            local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")  
+            if humanoidRootPart then  
+                local targetPosition = base.Position  
+                local targetCFrame = CFrame.new(targetPosition.X, targetPosition.Y, targetPosition.Z)  
+                humanoidRootPart.CFrame = targetCFrame  
+            end  
+        end  
+    end  
+end
+
+local function onRebirth()  
+    if settings.maxRebirths > 0 then  
+        settings.maxRebirths = settings.maxRebirths - 1  
+        if settings.maxRebirths <= 0 then  
+            game.Players.LocalPlayer:Kick("Rebirths exhausted")  
+        end  
+    end  
+end
+
+-- Event connections  
+game.Players.PlayerAdded:Connect(onPlayerAdded)  
+game.Workspace.Part.Touched:Connect(onTouched)  
+game:GetService("RunService").RenderStepped:Connect(function()  
+    onTeleport()  
+    onRebirth()  
+end)
+
+-- Key check  
+while true do  
+    if game.Players.LocalPlayer:FindFirstChild("Key") and game.Players.LocalPlayer.Key.Value == settings.key then  
+        settings.autoSteal = true  
+        settings.teleportToBase = true  
+        settings.antiHit = true  
+        settings.baseEsp = true  
+        settings.mostValuableBrainRotEsp = true  
+        settings.playerNameEsp = true  
+        settings.hitboxEsp = true  
+        settings.speedMax = 200  
+        settings.maxRebirths = 3  
+    else  
+        settings.autoSteal = false  
+        settings.teleportToBase = false  
+        settings.antiHit = false  
+        settings.baseEsp = false  
+        settings.mostValuableBrainRotEsp = false  
+        settings.playerNameEsp = false  
+        settings.hitboxEsp = false  
+        settings.speedMax = 0  
+        settings.maxRebirths = 0  
+    end  
+    wait(1)  
+end  
